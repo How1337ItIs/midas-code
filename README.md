@@ -1,121 +1,109 @@
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
-  </a>
+  <img src="./assets/midas/logo.svg" width="88" height="88" alt="Midas Code gem" />
 </p>
 
-<h1 align="center">T3 Code</h1>
+<h1 align="center">Midas Code</h1>
+<p align="center"><strong>The real coding-agent app, with Midas Megavault turned all the way up.</strong></p>
 
-<p align="center">The open-source control plane for coding agents.</p>
+**Midas Code is an unofficial fork of [T3 Code](https://github.com/pingdotgg/t3code). It is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.** The original MIT license and upstream attribution are preserved. Midas has its own name, gem artwork, desktop identity and casino interface.
 
-<p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
-</p>
+This repository contains the actual upstream application and its history: agent providers, server, web client, Electron desktop client, terminal, source control, worktrees, approvals, settings and the other upstream packages. Midas Megavault lives inside that application and reacts to native provider activity.
 
-<p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
-</p>
+[Source](https://github.com/How1337ItIs/midas-code) · [Issues](https://github.com/How1337ItIs/midas-code/issues) · [Architecture](./docs/internals/01_architecture.md) · [MIT license](./LICENSE)
 
-T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+## Midas Megavault
 
-It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
+A dark purple, hot pink and gold casino treatment surrounds a native five-reel slot cabinet: gilded trim, animated reels, illuminated controls, collectible symbols, particle celebrations and jackpot reveals. The matching Midas theme is built into the regular app, including the chat workspace.
 
-## What you get
+- **Actual agent completions earn rewards.** While a Midas client is open and observing a run, each newly observed successful native provider completion grants three spins and 75 XP. Persisted run IDs prevent repeated awards in that client, and the activity feed identifies the real thread that completed.
+- **A playable cabinet.** Nine paylines, wild substitutions and expansion, scatter free spins, cascades up to 3×, a five-spin 2× fever mode, and a collectible every fifth spin. Duplicate collectibles grant 150 cosmetic credits.
+- **A local wallet and collection.** New profiles receive 12 welcome spins and 1,280 cosmetic credits. The wallet, collection and preferences persist locally per browser origin or Electron profile. They are not account-wide or shared between devices.
+- **Adjustable spectacle.** Sound starts muted, effects can be adjusted, and reduced motion follows the system preference initially. Spins are user-triggered. Optional auto play stops when the cabinet closes, the page is hidden, a jackpot lands or spins run out.
+- **A showcase button.** Preview the jackpot celebration without changing the wallet.
 
-- **Your subscriptions.** T3 Code does not resell tokens. It drives the agents you are already signed in to.
-- **Every agent in one place.** Change models in the middle of a thread. Let Claude hand a task to Codex.
-- **Desktop, web, and phone.** One server, and every client shows the same threads. There are apps for iOS and Android.
-- **Remote ready.** Run agents on any machine. Connect over your local network, Tailscale, or [T3 Connect](./docs/user/remote-access.md).
-- **Git built in.** Each thread can work in its own worktree. Review the diff, then commit, push, and open a pull request with one button.
-- **Fast.** Performance is a feature here. We measure it, and we treat a dropped frame as a bug.
-- **Open.** Source code is MIT licensed. If you don't like something, fork it under your own branding (see [Trademarks and forks](#trademarks-and-forks)).
+Credits and spins are cosmetic game counters with no cash value. There are no deposits, purchases or cash payouts. Casino progress is stored locally in each client; it is separate from server-synced chat history. Clearing that local storage also clears the wallet and its reward history.
 
-## Install
+## Run from source
 
-### Desktop app
+Install [Vite+](https://viteplus.dev/guide/) first. The `vp` tool uses the Node and package-manager versions pinned by this repository. You also need Git and at least one supported coding agent installed and signed in on your computer.
 
-[Download T3 Code](https://t3.codes/download) for macOS, Windows, or Linux. You can also use a package manager:
+### macOS or Linux
 
-| Platform       | Command                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| macOS          | `brew install --cask t3-code`                                        |
-| Windows        | `winget install T3Tools.T3Code` or `scoop install extras/t3code`     |
-| Arch Linux     | `yay -S t3code-bin`                                                  |
-| Nix            | `nix profile add github:NixOS/nixpkgs/nixos-unstable#t3code`         |
-| Debian, Ubuntu | `.deb` from [Releases](https://github.com/pingdotgg/t3code/releases) |
-
-### Command line
-
-This installs the `t3` command. Run `t3` to start the server and open the web app.
-
-```bash
-curl -fsSL https://t3.codes/install.sh | sh
+```sh
+git clone -c core.longpaths=true https://github.com/How1337ItIs/midas-code.git
+cd midas-code
+vp i
+vp run dev --home-dir "$HOME/.midas-code/dev-source" --no-seed
 ```
 
-On Windows, in PowerShell:
+### Windows PowerShell
 
 ```powershell
-irm https://t3.codes/install.ps1 | iex
+git clone -c core.longpaths=true https://github.com/How1337ItIs/midas-code.git
+cd midas-code
+vp i
+vp run dev --home-dir "$env:USERPROFILE\.midas-code\dev-source" --no-seed
 ```
 
-To try it once without an install, run `npx t3@latest`.
+Open the **pairing URL printed by the dev runner**. A bare localhost address does not authenticate a new browser. Add a local project and choose an installed provider in Settings. For example, an existing Codex or Claude Code login can supply the underlying agent; see the upstream [provider setup guide](./docs/user/install.md#providers) for supported options.
 
-### Phone
+The commands above start the real server and web app with hot reload. Midas Megavault is available from its native dock and the command palette. Complete a real provider turn to earn additional spins.
 
-Get the app from the [App Store](https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824) or [Google Play](https://play.google.com/store/apps/details?id=com.t3tools.t3code). Then follow [remote access](./docs/user/remote-access.md) to connect it to your computer.
+### Electron desktop development
 
-### Sign in to an agent
+From the repository root, start the desktop instead:
 
-T3 Code needs one agent that is installed and signed in. For example, install [Claude Code](https://claude.com/product/claude-code) and run `claude auth login`, or install [Codex CLI](https://developers.openai.com/codex/cli) and run `codex login`.
+```sh
+vp run dev:desktop --home-dir "$HOME/.midas-code/desktop-source" --no-seed
+```
 
-[Provider setup](./docs/user/install.md#providers) has the steps for each agent. [Install T3 Code](./docs/user/install.md) covers nightly builds, AppImage, WSL, and NixOS.
+On Windows, use `"$env:USERPROFILE\.midas-code\desktop-source"` for that path. This launches the fork's Electron application from source. No signed Midas installer is supplied by this source change.
 
-## "Wait, what are you selling me?"
+### Keep Midas and an existing T3 installation separate
 
-Nothing. We built T3 Code because we wanted the best possible development experience with agents. We were inspired by existing solutions like the Codex desktop app, Conductor, Claude Desktop and Cursor Glass, but none met our bar.
+The explicit `--home-dir` and `--no-seed` flags in the examples give this checkout its own state and skip importing an existing database. Keep them when using the upstream development runner: its unmodified implicit home and seeding rules still refer to T3 directories.
 
-We wanted something performant, remote-ready, and truly open. If we ever go the wrong direction, we want you to have everything you need to fork the source code and build the tool that you want, under your own name and branding.
+Built Midas desktop apps default to `~/.midas-code` for backend data and separate `midas-code` / `midas-code-dev` Electron profiles. They do not automatically read or copy upstream T3 credential profiles. An explicitly configured `T3CODE_HOME` still takes precedence for compatibility, so choose a Midas directory when setting it.
 
-## Documentation
+Internal `@t3tools/*` package names, `T3CODE_*` environment variables and the existing protocol remain compatible with upstream. The `t3` CLI name is also preserved internally. **The upstream `npx t3`, Homebrew, WinGet and app-store packages install the upstream application; use this checkout to run Midas.**
 
-- [Install and first run](./docs/user/install.md)
-- [Remote access from a phone or another machine](./docs/user/remote-access.md)
+## Desktop builds and updates
+
+The upstream packaging entry points remain available for building this checkout. For example:
+
+```sh
+vp run dist:desktop:artifact --platform win --target nsis --arch x64
+vp run dist:desktop:artifact --platform mac --target dmg --arch arm64
+vp run dist:desktop:artifact --platform linux --target AppImage --arch x64
+```
+
+Build on the supported host for the target platform. Signing, Apple entitlements, native dependencies and release credentials require the builder's own setup; consult the retained [operations documentation](./docs/operations/00_development.md).
+
+Midas installers have their own application identity and artifact names. **Desktop update feeds are disabled by default.** The build only enables a GitHub feed when `T3CODE_DESKTOP_UPDATE_REPOSITORY` explicitly names a fork repository; `GITHUB_REPOSITORY` alone does not enable updates, and the official `pingdotgg/t3code` repository is rejected. A future Midas release pipeline can opt into `How1337ItIs/midas-code` after publishing compatible builds. The existing `T3CODE_DISABLE_AUTO_UPDATE` runtime option remains available.
+
+## Mobile and hosted services
+
+The complete upstream mobile source remains in the repository, but this customization targets the web and Electron clients. Native iOS/Android app names, bundle identifiers, authentication setup and store listings have not been republished as Midas products. Use the web client for the Midas interface on a phone.
+
+The fork does not include ownership of T3's hosted services, signing certificates, application registrations or commercial infrastructure. Local provider/server operation remains the source-run path. Optional hosted integrations need their documented configuration and accounts; they should not be mistaken for services operated by Midas.
+
+## Documentation and development
+
+The retained upstream docs describe the original architecture and workflows. Their T3 names, official installers and hosted URLs remain historical/upstream references; use the Midas instructions above for this fork.
+
+- [Architecture](./docs/internals/01_architecture.md)
+- [Development runbook](./docs/operations/00_development.md)
 - [Permission modes](./docs/user/permission-modes.md)
 - [Source control](./docs/user/source-control.md)
-- [Connect outside agents over MCP](./docs/user/outside-agents.md)
-- [FAQ](./docs/user/faq.md)
+- [Provider setup](./docs/user/install.md#providers)
+- [Full documentation](./docs/README.md)
 
-[All docs](./docs/README.md) has the full list.
+Follow [AGENTS.md](./AGENTS.md) and run the repository's changed-file checks before contributing:
 
-## Contributing
+```sh
+vp run check:changed
+```
 
-We have limited review capacity. Small, focused fixes are the most likely to be merged. Features need an approved discussion first.
+## License and attribution
 
-- Read [CONTRIBUTING.md](./CONTRIBUTING.md) before you report a bug or open a pull request.
-- Put feature requests in [Ideas](https://github.com/pingdotgg/t3code/discussions/categories/ideas).
-- Build from source with the [development runbook](./docs/operations/00_development.md#first-checkout). The [architecture overview](./docs/internals/01_architecture.md) explains how it works.
-- Get help in [Discord](https://discord.gg/jn4EGJjrvv).
-
-## License
-
-The source code in this repository is licensed under the [MIT License](./LICENSE).
-
-## Trademarks and forks
-
-The MIT license applies **only to the source code**. It does not grant any rights to T3 Tools, Inc.'s trademarks, branding, or trade dress, including the **T3 Code** name, wordmark, logos, and application icons.
-
-If you fork, redistribute, or build on T3 Code's source code:
-
-- **Use your own branding.** Replace the T3 Code name, wordmark, logos, and application icons in any public fork, redistributed build, website, package, or app store listing.
-- **Be explicitly clear that your project is unofficial.** Do not use the T3 Code name, wordmark, logo, or branding in your own projects without making it unmistakably clear that your project is unofficial and not affiliated with or endorsed by T3 Tools, Inc.
-
-Using our name, wordmark, logo, or branding in a way that suggests official status or affiliation is trademark infringement and unlawful. **Any project indicating or implying that it is an official version of T3 Code when it is not will be pursued to the full extent of the law.**
-
-See [TRADEMARK.md](./TRADEMARK.md) for the full trademark and branding policy.
+The application source is licensed under the [MIT License](./LICENSE), with the original copyright notice retained. See [TRADEMARK.md](./TRADEMARK.md) for the upstream trademark policy. T3 Code, T3 Connect and T3 Tools are upstream names used only for attribution and compatibility; this project is independently branded **Midas Code**.

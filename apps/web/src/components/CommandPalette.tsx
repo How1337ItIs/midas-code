@@ -69,6 +69,7 @@ import {
   CheckIcon,
   ChevronRightIcon,
   CornerLeftUpIcon,
+  GemIcon,
   FileSearchIcon,
   FolderGit2Icon,
   FolderIcon,
@@ -89,6 +90,7 @@ import {
   WorkflowIcon,
 } from "lucide-react";
 import { openThreadFind } from "./chat/threadFindStore";
+import { openCasino } from "../arcade/casinoStore";
 import { preloadThreadPullRequestsPanel } from "./chat/rightPanelSurfacePreload";
 import { dispatchPreviewAction } from "./preview/previewActionBus";
 import { previewBridge } from "./preview/previewBridge";
@@ -1574,7 +1576,7 @@ function OpenCommandPaletteDialog(props: {
       value: "action:triage",
       searchTerms: ["triage", "bug", "issue", "report", "broken", "debug", "help", "support"],
       title: gt`Triage an issue`,
-      description: gt`An agent investigates a T3 Code problem and helps file an issue`,
+      description: gt`An agent investigates a Midas Code problem and helps file an issue`,
       icon: <BugIcon className={ITEM_ICON_CLASS} />,
       run: () => startTriage(triageEnvironmentId),
     });
@@ -1850,6 +1852,17 @@ function OpenCommandPaletteDialog(props: {
 
   actionItems.push(changeThemeItem);
   actionItems.push(changeAppearanceItem);
+  actionItems.push({
+    kind: "action",
+    value: "action:midas-megavault",
+    searchTerms: ["midas", "megavault", "casino", "slots", "spins", "rewards", "jackpot"],
+    title: gt`Open Midas Megavault`,
+    description: gt`Spend the spins earned by your completed agent runs`,
+    icon: <GemIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      openCasino();
+    },
+  });
 
   actionItems.push(themeEditorItem);
 
@@ -1914,7 +1927,7 @@ function OpenCommandPaletteDialog(props: {
       "openclaw",
       "hermes",
     ],
-    title: gt`Use T3 Code in another app (MCP)`,
+    title: gt`Use Midas Code in another app (MCP)`,
     icon: <PlugIcon className={ITEM_ICON_CLASS} />,
     run: async () => {
       openUseInAnotherApp(

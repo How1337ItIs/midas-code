@@ -1,0 +1,134 @@
+@font-face {
+  font-family: MidasCasino;
+  src: url("/midas/casino-display.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: MidasCondensed;
+  src: url("/midas/display.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: MidasMono;
+  src: url("/midas/mono.ttf") format("truetype");
+  font-display: swap;
+}
+
+.midas-casino-face {
+  font-family: MidasCasino, Georgia, serif;
+}
+.midas-condensed {
+  font-family: MidasCondensed, Impact, sans-serif;
+}
+.midas-mono {
+  font-family: MidasMono, monospace;
+}
+
+.midas-casino-dialog::backdrop {
+  background: radial-gradient(ellipse at 50% 40%, #7b246a60, #0c0316d9 75%);
+  backdrop-filter: blur(9px);
+}
+
+/* Finite event animation: no particle or reel work runs while the cabinet is idle. */
+.midas-reel-strip {
+  animation: midas-reel-roll 180ms linear 10;
+  animation-delay: var(--midas-reel-delay, 0ms);
+  will-change: transform;
+}
+
+.midas-reel-tumble {
+  animation: midas-tumble 430ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+.midas-winning-symbol {
+  animation: midas-symbol-win 600ms ease-in-out 3;
+}
+.midas-reward-arrival {
+  animation: midas-reward-arrive 440ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.midas-jackpot-rays {
+  animation: midas-rays 9s linear 1;
+}
+
+@keyframes midas-reel-roll {
+  from {
+    transform: translateY(-33.333%);
+    filter: blur(2px);
+  }
+  to {
+    transform: translateY(0);
+    filter: blur(2px);
+  }
+}
+
+@keyframes midas-tumble {
+  from {
+    transform: translateY(-35%);
+    opacity: 0.2;
+  }
+  70% {
+    transform: translateY(4%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes midas-symbol-win {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px #ffcf65a0);
+  }
+  50% {
+    transform: scale(1.11);
+    filter: drop-shadow(0 0 16px #ffe7a8);
+  }
+}
+
+@keyframes midas-reward-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes midas-rays {
+  from {
+    transform: rotate(-20deg);
+  }
+  to {
+    transform: rotate(40deg);
+  }
+}
+
+[data-midas-reduced="true"] .midas-reel-strip,
+[data-midas-reduced="true"] .midas-reel-tumble,
+[data-midas-reduced="true"] .midas-winning-symbol,
+[data-midas-reduced="true"] .midas-reward-arrival,
+[data-midas-reduced="true"] .midas-jackpot-rays {
+  animation: none;
+  will-change: auto;
+}
+
+[data-midas-reduced="true"] .midas-spin {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .midas-reel-strip,
+  .midas-reel-tumble,
+  .midas-winning-symbol,
+  .midas-reward-arrival,
+  .midas-jackpot-rays {
+    animation: none;
+    will-change: auto;
+  }
+}

@@ -1,15 +1,15 @@
 {
   "fill": {
-    "solid": "display-p3:0.00000,0.00000,0.00000,1.00000"
+    "solid": "display-p3:0.22353,0.04706,0.32549,1.00000"
   },
   "groups": [
     {
       "layers": [
         {
           "image-name": "text.svg",
-          "name": "Text",
+          "name": "Midas gem",
           "position": {
-            "scale": 8.5,
+            "scale": 13,
             "translation-in-points": [0, 0]
           }
         }
@@ -19,7 +19,7 @@
         "opacity": 0.5
       },
       "translucency": {
-        "enabled": true,
+        "enabled": false,
         "value": 0.5
       }
     }

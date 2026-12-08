@@ -1,4 +1,11 @@
-export const BUILT_IN_THEME_IDS = ["t3-chat", "grove", "ocean", "ember", "iris"] as const;
+export const BUILT_IN_THEME_IDS = [
+  "midas-megavault",
+  "t3-chat",
+  "grove",
+  "ocean",
+  "ember",
+  "iris",
+] as const;
 
 export const MOBILE_DEFAULT_THEME_ID = "t3-code";
 
@@ -918,7 +925,92 @@ export const IRIS_THEME: ThemeDefinition = {
   sidebarArtwork: true,
 };
 
+/** The fork's default palette; all native editor and terminal surfaces keep their semantic roles. */
+const MIDAS_MEGAVAULT_THEME: ThemeDefinition = {
+  id: "midas-megavault",
+  label: "Midas Megavault",
+  appearance: "dark",
+  colors: {
+    ...T3_CODE_DARK_THEME_COLORS,
+    canvas: "#130a23",
+    chrome: "#160b27",
+    toolbar: "#211033",
+    toolbarForeground: "#fff1cb",
+    toolbarBorder: "#654329",
+    toolbarControl: "#331846",
+    toolbarControlForeground: "#ffe7a4",
+    toolbarControlHover: "#492259",
+    surface: "#211130",
+    surfaceRaised: "#2d173e",
+    surfaceOverlay: "#2a153b",
+    text: "#fff1df",
+    textMuted: "#c0a6cc",
+    border: "#56355c",
+    input: "#79516e",
+    focus: "#ffd15a",
+    accent: "#ffd15a",
+    accentForeground: "#2b130c",
+    secondary: "#40204f",
+    secondaryForeground: "#fff0cd",
+    muted: "#2b173a",
+    mutedForeground: "#c0a6cc",
+    placeholder: "#ae8bbc",
+    secondaryLabel: "#d7acc9",
+    iconMuted: "#be92c5",
+    error: "#ff527e",
+    errorForeground: "#ff9db5",
+    errorSurface: "#48192f",
+    warning: "#ffc15a",
+    warningForeground: "#ffd991",
+    warningSurface: "#492c18",
+    update: "#c79cff",
+    updateForeground: "#e6c8ff",
+    updateSurface: "#39214f",
+    accentSurface: "#49321f",
+    accentSurfaceForeground: "#ffe5a1",
+    messageSurface: "#351949",
+    messageForeground: "#fff1df",
+    messageAction: "#ffd15a",
+    messageActionForeground: "#2b130c",
+    messageActionHover: "#ffe496",
+    codeBackground: "#10091d",
+    codeForeground: "#f5e7ff",
+    searchMatchBackground: "#775124",
+    searchMatchForeground: "#fff5db",
+    searchMatchActiveBackground: "#ffd15a",
+    searchMatchActiveForeground: "#2b130c",
+    sidebar: "#210e32",
+    sidebarForeground: "#fff0cc",
+    sidebarMutedForeground: "#c6a4cd",
+    sidebarControlSurface: "#331846",
+    sidebarRowHover: "#482154",
+    sidebarRowActive: "#583347",
+    sidebarRowSelected: "#492741",
+    sidebarBorder: "#79502d",
+    terminalBackground: "#10091d",
+    terminalForeground: "#f5e7ff",
+    terminalCursor: "#ffd15a",
+    terminalSelection: "#57315e",
+    terminalScrollbar: "#58315d",
+    terminalScrollbarHover: "#8d578c",
+  },
+  css: `
+    [data-slot="sidebar-inner"], [data-sidebar="sidebar"] {
+      background-image: radial-gradient(ellipse at 25% 0%, #67327780, transparent 55%),
+        linear-gradient(145deg, #33114080, transparent 65%);
+      box-shadow: inset -1px 0 #e9ae5038;
+    }
+    [data-workspace-area="conversation"] {
+      background-image: radial-gradient(ellipse at 85% 0%, #66297526, transparent 65%);
+    }
+    [data-workspace-area="composer"] {
+      box-shadow: 0 -1px #f4bf5633, 0 -12px 55px #ae3cba0a;
+    }
+  `,
+};
+
 export const BUILT_IN_THEMES: ReadonlyArray<ThemeDefinition> = [
+  MIDAS_MEGAVAULT_THEME,
   T3_CHAT_THEME,
   GROVE_THEME,
   OCEAN_THEME,
